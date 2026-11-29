@@ -6,14 +6,15 @@ import matplotlib.pyplot as plt
 import altair as alt
 from wordcloud import WordCloud
 
-from text_processing import extract_features
+from sentiment.paths import BUNDLED_MODELS, RAW_TWEETS
+from sentiment.text_processing import extract_features
 
 # Load models
 @st.cache_resource
 def load_model_components():
-    model = joblib.load("joblib/sentiment_model.joblib")
-    vectorizer = joblib.load("joblib/tfidf_vectorizer.joblib")
-    le = joblib.load("joblib/label_encoder.joblib")
+    model = joblib.load(BUNDLED_MODELS / "sentiment_model.joblib")
+    vectorizer = joblib.load(BUNDLED_MODELS / "tfidf_vectorizer.joblib")
+    le = joblib.load(BUNDLED_MODELS / "label_encoder.joblib")
     return model, vectorizer, le
 
 model, vectorizer, le = load_model_components()
@@ -71,7 +72,7 @@ if button_clicked:
 
 st.header("📊 Dataset Sentiment Breakdown")
 
-df = pd.read_csv("tweets.csv")
+df = pd.read_csv(RAW_TWEETS)
 df.dropna(inplace=True)
 df.drop_duplicates(inplace=True)
 df = df[df["Sentiment"] != "Irrelevant"]

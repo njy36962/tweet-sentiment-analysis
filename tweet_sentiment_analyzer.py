@@ -7,11 +7,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score
-from text_processing import extract_features
+
+from sentiment.paths import RAW_TWEETS, TRAINED_MODELS
+from sentiment.text_processing import extract_features
 
 
 # Load dataset
-df = pd.read_csv("tweets.csv")
+df = pd.read_csv(RAW_TWEETS)
 df.dropna(inplace=True)
 df.drop_duplicates(inplace=True)
 
@@ -59,6 +61,7 @@ print("Accuracy:", accuracy_score(y_test, y_pred))
 # ----------------------------
 # Save pipeline parts
 # ----------------------------
-joblib.dump(model, "sentiment_model.joblib")
-joblib.dump(vectorizer, "tfidf_vectorizer.joblib")
-joblib.dump(le, "label_encoder.joblib")
+TRAINED_MODELS.mkdir(parents=True, exist_ok=True)
+joblib.dump(model, TRAINED_MODELS / "sentiment_model.joblib")
+joblib.dump(vectorizer, TRAINED_MODELS / "tfidf_vectorizer.joblib")
+joblib.dump(le, TRAINED_MODELS / "label_encoder.joblib")
