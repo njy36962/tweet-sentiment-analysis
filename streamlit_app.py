@@ -21,7 +21,6 @@ model, vectorizer, le = load_model_components()
 
 
 # UI
-
 st.title("Tweet Sentiment Analysis Dashboard")
 st.write("A chill and clean  data-driven sentiment analysis dashboard.")
 
@@ -85,11 +84,16 @@ st.dataframe(df)
 st.subheader("Sentiment Distribution")
 sentiment_counts = df["Sentiment"].value_counts().reset_index()
 
-chart = alt.Chart(sentiment_counts).mark_bar().encode(
-    x=alt.X('Sentiment:N', title='Sentiment Type', axis=alt.Axis(labelAngle=0)),
-    y=alt.Y('count:Q', title='Number of Tweets')
-).properties(height=450)
-st.altair_chart(chart, use_container_width=True)
+chart = (
+    alt.Chart(sentiment_counts)
+    .mark_bar()
+    .encode(
+        x=alt.X('Sentiment:N', title='Sentiment Type', axis=alt.Axis(labelAngle=0)),
+        y=alt.Y('count:Q', title='Number of Tweets'),
+        color=alt.Color('Sentiment:N', scale=alt.Scale(range=['red', 'blue', 'green']))).properties(height=450))
+
+st.altair_chart(chart)
+
 
 
 # WordCloud 
