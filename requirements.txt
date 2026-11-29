@@ -8,3 +8,4 @@ scikit-learn
 matplotlib
 wordcloud
 altair
+huggingface-hub
