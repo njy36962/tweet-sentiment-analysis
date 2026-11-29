@@ -10,6 +10,8 @@ nltk.download('punkt_tab')
 nltk.download('wordnet')
 nltk.download('stopwords')
 
+ENGLISH_STOPWORDS = frozenset(stopwords.words('english'))
+
 abbreviations = {"thx": "thanks", "brb": "be right back", "ily": "I love you",
                  "lol": "laugh out loud", "idk": "I don't know", "pls": "please",
                  "smh": "shaking my head", "tbh": "to be honest", "imo": "in my opinion",
@@ -27,7 +29,7 @@ def preprocess_text(text):
         text = text.replace(abbr, full)
 
     tokens = word_tokenize(text)
-    tokens = [word for word in tokens if word not in stopwords.words('english')]
+    tokens = [word for word in tokens if word not in ENGLISH_STOPWORDS]
 
     lemmatizer = nltk.WordNetLemmatizer()
     tokens = [lemmatizer.lemmatize(word) for word in tokens]
